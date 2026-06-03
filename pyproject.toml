@@ -1,0 +1,27 @@
+[project]
+name = "discharge-summary-agent"
+version = "0.1.0"
+description = "LangGraph/Groq agent that drafts clinically safe discharge summaries from raw note PDFs."
+requires-python = ">=3.11"
+dependencies = [
+  "groq>=0.29.0",
+  "langchain>=0.3.0",
+  "langgraph>=0.6.0",
+  "pdfplumber>=0.11.0",
+  "pymupdf>=1.24.0",
+  "pypdf>=5.0.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+  "pdf2image>=1.17.0",
+  "pillow>=10.0.0",
+  "pytesseract>=0.3.13",
+]
+
+[project.scripts]
+discharge-agent = "discharge_agent.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

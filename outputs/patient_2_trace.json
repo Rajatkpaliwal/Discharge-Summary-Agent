@@ -1,0 +1,141 @@
+[
+  {
+    "step": 1,
+    "rationale": "No documents have been ingested; read PDF text and attempt OCR fallback if needed.",
+    "action": "ingest_pdfs",
+    "inputs": {
+      "pdf_paths": [
+        "data\\patients\\patient 2 (1).pdf"
+      ]
+    },
+    "result": {
+      "summary": "{\"documents\": [{\"path\": \"data\\\\patients\\\\patient 2 (1).pdf\", \"status\": \"ok\", \"pages\": [{\"page\": 1, \"text\": \"2) URINARY TRACT INFECTION\\n\\nHISTORY: C/O Multiple episodes of loose stools, 2-3 episodes of vomiting,\\nfatigue since 3 days and fever since yesterday.\\n\\nInitially she was treated at local clinic.\\n\\nPAST HISTORY:K/C/O Thyroid disorder on treatment.\\n\\nPHYSICAL EXAMINATION:\\n\\nPR-89/min, BP-130/80 mmHg, RR-20/min, SPO2-98\\\"0 at room air.\\nCNS-Conscious Oriented\\n\\nRS-B/L NVWBS(+}\\n\\nPA-Soft, non tender\\n\\nReports Enclosed\\n\\nCOURSE IX THE HOSPITAL:\\n\\nPatient presented to us with above mentioned complaints. After evaluation, she\\nwas admitted to ward. Initial investigations showed normal CBC. Serum\\ncreatinine (1.65me/dl) done was elevated. Serum electrolytes done showed low\\nserum sodium( 128.00mnol/L). Urine routine done showed ketone bodies{+), 10-\\nI2/hpf of pus cells, 13-20/hpf of epithelial cells with presence of bactreia hence\\nurine culture and sensitivity sent- report awaited, She was treated with IV fluids,\", \"method\": \"ocr\", \"char_count\": 904}, {\"page\": 2, \"text\": \"IV antibiotics, IV PPI's, TV antiemetics and other supportive measures. USG\\nabdomen and pelvis done showed Grade-I fatty liver changes and mildly\\nedematous part of ascending colon upto the hepatic flexure- could represent\\ncolitis. Repeat Serum Creatinine(|.17mg/dl) done was normal. TSH and Free\\nT4 done were normal. Stool routine done showed 2-3/hpf of red blood cells,\\nplentyihpt of pus cells. Patient was adviced to stay back for further\\nmanagement but attenders not willing to the same, hence being discharged at\\nrequest with following advice.\\nHemodynamically stable\\nMedication Name Frequency Duration\\n| | TAB. RACIPER 40MG | 1-0-0 peas\\nLS LS : om om Gl o_o os | i r| i LF (BEFORE FOOD)\\nUrine culture and sensitivity sent- report awaited.\\nReview immediately in case of fever, loose stools, vomiting, fatigue.\\nReview on (9.03. 2026, CBC\", \"method\": \"ocr\", \"char_count\": 839}, {\"page\": 3, \"text\": \"MRN __+| Red Yellow Green\\nER fh OP | | MLC No-\\nDiagnosis: | aa\\n\\\" Time of arrival : 6 I | Nn\\nx \\\"| \\\"a | BR ER Doctor: Time of response i st he\\nTime of response i : / \\u201ci j\\nVITAL PARAMETERS\\n= im | Pa!\\nah Sao2\\nPulse |, \\\\)| | |\\n\\\\\\\\ Oxyeen\\nhe | Urine\\nTemp Awd b output\\n' : \\u2014 (mifrr)\\nsaQ? on (5 J Blood rf)\\nair [AO Glucose MY 3 ma dX\\n2 Pain 7\\nOS [spe ullO\\nrl\\\" score |*U[ [l- |\\nS \\u201coN Geos Sia . | og\\nC |\\n\\\" 2 4 a - io\\na I F | | \\u2018\\u00a7 a. F | | =i\\nI ] j l J ] | | i | |\\nNote: If score is> 2 please speak to consultant\\nInvestigations: Time (patient Time (patient /|Referred To: le\\n(Lab, Radiology,Pathology,others) ) . : se | report)\\ni- ui & } : Sy TTI - -~ E. :\\nsample) Sent) wierd\\nOBL Court, SE\\n~ oF weak DY Lee 7 or) a hl\\nMoly, ne PJ ALE K902 e | Specialty ee\\nCun $5 \\u2014sesiy \\u2014\\n: | other orders:\", \"method\": \"ocr\", \"char_count\": 779}, {\"page\": 4, \"text\": \"J |\\nER OBSERVATION CHART(2) |\\nMedication Administration\\nBor gh yom [| (mt glury\\nUY Patient advised admission to ward/ icu\\u201d Y pl W\\n| | Patient advised discharge / referred to outside hospital\\nRefusal of Treatment |\", \"method\": \"ocr\", \"char_count\": 213}, {\"page\": 5, \"text\": \"| y , f | F 7 i : =\\nINVESTIGATION CHECKLIST\\n|\\n\\u2014 nvestigation oe ma EE Re\\nDate Time | Remarks Staff Wame\\nName\\nif . | 1\\nlas | aay | Cec 4 agp denm~n\\na. | a tis 7 | a\", \"method\": \"ocr\", \"char_count\": 163}, {\"page\": 6, \"text\": \"CLC: URINE:\\n\\nFIME|9/9196)\\\\\\\\a\\\\Yoo 3\\n\\nos (i cron [OT\\n\\nBi Tarlo | NR, Lop ft\\n\\nDLC CAST/CRYSTAL\\n\\nROUTINE BIOCHEMISTRY: } | -\\n42 | 596 Weak i\\n\\u00abe | | | [|\\nes |]\\nves ||\\na\\ncreainne| 09 gle | youmd@t| |\\n\\nOTHER BIOCHEMICAL INVESTIGATIONS:\\n\\nOTHER INVESTIGATIONS:\", \"method\": \"ocr\", \"char_count\": 251}, {\"page\": 7, \"text\": \"A ee\\ni\\n|\\nf\\ni\\ngy _ _ a\\n5\\nQ | od i a a od oy od gy |\\nLt a FI\\n5 = | | L | J\\ni \\u2014__ 7\\nLi a oO iy Sy] oy\\na a a ad Co TI ty q a\\n\\u2014 a EE 2. =| \\u2014 = = =. = =\\n|\\nq\\n| od\\na / a pl\\nLy a a a ...",
+      "truncated": true
+    },
+    "next_decision": "Need fact extraction."
+  },
+  {
+    "step": 2,
+    "rationale": "Documents are available; extract required discharge-summary facts with evidence.",
+    "action": "extract_clinical_facts",
+    "inputs": {
+      "document_count": 1
+    },
+    "result": {
+      "summary": "{\"mode\": \"groq_json_chunked\", \"chunk_count\": 14, \"chunk_errors\": [\"chunk 3: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97507, Requested 9866. Please try again in 1h46m10.272s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 4: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97507, Requested 5569. Please try again in 44m17.664s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 5: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97507, Requested 9739. Please try again in 1h44m20.544s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 6: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97507, Requested 9010. Please try again in 1h33m50.688s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 7: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97507, Requested 9605. Please try again in 1h42m24.768s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 8: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97507, Requested 10042. Please try again in 1h48m42.336s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 9: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97506, Requested 8788. Please try again in 1h30m38.016s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 10: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97506, Requested 9295. Please try again in 1h37m56.064s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 11: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jt0g0pw1fh39b0ycp68r4t0h` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97506, Requested 9705. Please try again in 1h43m50.303999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\", \"chunk 12: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in o...",
+      "truncated": true
+    },
+    "next_decision": "Need medication reconciliation."
+  },
+  {
+    "step": 3,
+    "rationale": "Medication facts exist; compare admission and discharge medication lists.",
+    "action": "reconcile_medications",
+    "inputs": {
+      "admission_medication_status": "missing",
+      "discharge_medication_status": "sourced"
+    },
+    "result": {
+      "admission": [],
+      "discharge": [
+        "TAB. RACIPER 40MG"
+      ],
+      "changes": [
+        {
+          "type": "added",
+          "medication": "TAB. RACIPER 40MG",
+          "documented_reason": ""
+        }
+      ],
+      "flags": [
+        {
+          "severity": "warning",
+          "category": "medication_reconciliation",
+          "message": "Medication added without documented reason. Medication: TAB. RACIPER 40MG"
+        },
+        {
+          "severity": "critical",
+          "category": "medication_reconciliation",
+          "message": "Admission or discharge medication list is missing; medication reconciliation is incomplete."
+        }
+      ]
+    },
+    "next_decision": "Need clinician review flag aggregation."
+  },
+  {
+    "step": 4,
+    "rationale": "Fact extraction is complete enough to inspect conflict statuses.",
+    "action": "check_conflicts",
+    "inputs": {},
+    "result": {
+      "conflict_count": 0,
+      "conflicts": []
+    },
+    "next_decision": "Need clinician review flag aggregation."
+  },
+  {
+    "step": 5,
+    "rationale": "Discharge medication list is available for mocked drug-interaction screening.",
+    "action": "safety_review",
+    "inputs": {
+      "discharge_medication_count": 1
+    },
+    "result": {
+      "safety_flag_count": 0,
+      "flags": []
+    },
+    "next_decision": "Need clinician review flag aggregation."
+  },
+  {
+    "step": 6,
+    "rationale": "Aggregate missing, pending, conflicting, reconciliation, and safety issues for clinician review.",
+    "action": "escalate_review_flags",
+    "inputs": {},
+    "result": {
+      "review_flag_count": 5,
+      "flags": [
+        {
+          "severity": "critical",
+          "category": "required_field",
+          "message": "admission_date is missing; clinician review required.",
+          "evidence": []
+        },
+        {
+          "severity": "critical",
+          "category": "required_field",
+          "message": "discharge_date is missing; clinician review required.",
+          "evidence": []
+        },
+        {
+          "severity": "critical",
+          "category": "required_field",
+          "message": "allergies is missing; clinician review required.",
+          "evidence": []
+        },
+        {
+          "severity": "warning",
+          "category": "medication_reconciliation",
+          "message": "Medication added without documented reason. Medication: TAB. RACIPER 40MG"
+        },
+        {
+          "severity": "critical",
+          "category": "medication_reconciliation",
+          "message": "Admission or discharge medication list is missing; medication reconciliation is incomplete."
+        }
+      ]
+    },
+    "next_decision": "Need draft rendering."
+  },
+  {
+    "step": 7,
+    "rationale": "All review inputs have been collected; render the clinician-review draft.",
+    "action": "draft_summary",
+    "inputs": {
+      "review_flag_count": 5
+    },
+    "result": {
+      "draft_chars": 1647
+    },
+    "next_decision": "Draft exists; end graph."
+  }
+]
